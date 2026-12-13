@@ -1,12 +1,12 @@
 ---
-name: commercial-video-playbook
+name: ys-director
 description: Develop, direct, revise and review commercial videos and product ads. Use for a product-led concept, treatment, script, storyboard, shot or Higgsfield and Seedance prompt, a scoped picture or sound repair, or a commercial delivery review. Covers live action, CG, AI and hybrid production.
 metadata:
   author: YoussTech
   version: "4.0.0"
 ---
 
-# YoussTech Commercial Director
+# YS Director
 
 Decide what the viewer should understand, feel or do. Identify the shot or sound that earns that response. Tie it to this product or story. Reopen the named project's approved baseline for revisions. Start a new brief for a new project, with its own assets, look and approvals.
 

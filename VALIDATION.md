@@ -1,6 +1,6 @@
 # Validation for 4.0.0
 
-This version combines the directing playbook from `yousstech-commercial-director` and the modular delivery tools from `ai-commercial-director`. The installable folder is `commercial-video-playbook`.
+This version combines the directing playbook from `yousstech-commercial-director` and the modular delivery tools from `ai-commercial-director`. The installable folder is now `ys-director`. The host runs below record the previous invocation name.
 
 ## Package and media checks
 
