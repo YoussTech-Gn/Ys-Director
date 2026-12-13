@@ -1,20 +1,26 @@
 # YoussTech Commercial Director
 
-A Codex skill for developing distinctive commercials, planning the shots that make the idea work, and reviewing the final cut before delivery. It covers AI video with Higgsfield and Seedance, live action, CG, and mixed productions.
+An [Agent Skill](https://agentskills.io/specification) for developing distinctive commercials, planning the shots that make the idea work, and reviewing the final cut before delivery. Use it with an agent that supports Agent Skills or can follow Markdown instructions. It covers AI video, live action, CG, and mixed productions.
 
-[Download ZIP](https://github.com/YoussTech-Gn/yousstech-commercial-director/archive/refs/heads/main.zip) · [Read the skill](.agents/skills/commercial-video-playbook/SKILL.md)
+[Download ZIP](https://github.com/YoussTech-Gn/yousstech-commercial-director/archive/refs/heads/main.zip) · [Read SKILL.md](commercial-video-playbook/SKILL.md)
 
-## Start in one minute
+## Use it with your agent
 
-1. Download and unzip the project, or clone it with GitHub CLI.
-2. Open the project folder in Codex. The skill is stored at `.agents/skills/commercial-video-playbook/` and is discovered from the project root.
-3. Start your request with `$commercial-video-playbook`. Include the product brief, approved references, intended placement and duration when you have them.
+Download and unzip the project. The complete skill is in `commercial-video-playbook/SKILL.md`. For agents that can read or accept files, attach the file or point the agent to it. If the agent accepts text only, paste the contents before the brief.
 
-```sh
-gh repo clone YoussTech-Gn/yousstech-commercial-director
-```
+> Use the attached Commercial Video Playbook as your directing instructions for this assignment. Here is the brief, audience, intended placement and duration. Here are the approved references.
 
-The repository is private. Sign in to GitHub with an account that has access to download or clone it. The skill itself is a Markdown file. Generating or editing footage requires the tools appropriate to the job.
+For automatic discovery, copy the entire `commercial-video-playbook/` folder into your project's skill directory. The same file works in each setup.
+
+| Host | Project skill directory | Invoke |
+| --- | --- | --- |
+| Claude Code | `.claude/skills/` | `/commercial-video-playbook` |
+| Codex | `.agents/skills/` | `$commercial-video-playbook` |
+| Other Agent Skills hosts | Use the host's documented import or skills directory | Select `commercial-video-playbook` |
+
+Host documentation · [Claude Code](https://code.claude.com/docs/en/skills) · [Codex](https://learn.chatgpt.com/docs/build-skills)
+
+This repository is private. Sign in with a GitHub account that has access to download it, or run `gh repo clone YoussTech-Gn/yousstech-commercial-director` with an authenticated GitHub CLI. The skill contains instructions only. Generating, editing, or inspecting media depends on the tools available to your agent.
 
 ## Try it
 
