@@ -25,3 +25,7 @@ Start a fresh session in that project. In Codex, type `$ys-director`. In Claude 
 Planning needs only your brief. For footage reviews, give the agent access to the video. Local technical checks use Python 3.10+, FFmpeg and ffprobe. Contact sheets also use Pillow. [Delivery profile guide](ys-director/references/delivery-profiles.md)
 
 **Upgrading?** If your project already has `commercial-video-playbook` or `ai-commercial-director`, switch your prompts to `ys-director` after verifying the new installation. Back up any custom edits before retiring an old copy.
+
+## License
+
+MIT License. Copyright (c) 2026 YoussTech. See [LICENSE](LICENSE).
