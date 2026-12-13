@@ -9,7 +9,13 @@ Turn a product brief into an ad you can shoot, or bring a rough cut and find out
 Open your project in Codex or Claude Code and paste this:
 
 ```text
-Install YS Director in this project from https://github.com/YoussTech-Gn/Ys-Director. Copy the complete ys-director folder into .agents/skills/ for Codex or .claude/skills/ for Claude Code, using the host I am running now. Verify that ys-director/SKILL.md is installed and that its name is ys-director. Tell me the command to use in my next session.
+Install YS Director from:
+https://github.com/YoussTech-Gn/Ys-Director
+
+Copy the complete ys-director folder into the skills directory
+for the agent I am using in this project.
+Verify that ys-director/SKILL.md is installed.
+Tell me how to invoke it in a new session.
 ```
 
 The repository requires GitHub access. If your agent cannot open it, download the [project archive](https://github.com/YoussTech-Gn/Ys-Director/archive/refs/heads/main.zip), extract it, and give your agent the extracted folder with the same request.
