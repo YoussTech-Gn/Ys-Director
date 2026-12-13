@@ -1,6 +1,5 @@
 # YS Director
 
-**Say it:** “why-ess dih-REK-ter”
 
 Turn a product brief into an ad you can shoot, or bring a rough cut and find out what needs fixing before delivery. YS Director is the directing skill in **YS Film AI**.
 
