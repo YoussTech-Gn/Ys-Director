@@ -18,6 +18,12 @@ During the 5.0.0 checks, one run on 3.11 failed the contact sheet test, because 
 
 The suite covers the production contract, technical QC on valid and corrupted files, constant and variable frame rates, silent and multi-track audio, native 10-bit frame comparison, contact sheets and manifests. A project made with 4.0.0 templates does not fail the contract check because of its age. Its free-text verdicts give a warning.
 
+## Windows, added after the release
+
+Run on 2026-12-22 on the owner's PC from the release tag, with Python 3.11.9 and FFmpeg 9.1: all 49 tests pass. No Higgsfield credits were spent.
+
+With both skills in an isolated folder, Claude Code listed them. Of 8 requests, each tried once, 7 activated the expected skill, or neither when neither fits. The miss: a request to write a prompt for an approved picture activated YS Film AI instead of YS Director. One try each is limited evidence. Codex was not tested.
+
 ## Package
 
 - `SKILL.md` has 59 lines and its description has 678 characters. The [Agent Skills specification](https://github.com/agentskills/agentskills/blob/main/docs/specification.mdx), read the same day, allows 1,024. The folder name matches `name`.
@@ -41,7 +47,7 @@ Each command was run as written from the skill folder, with synthetic input file
 
 **Claude Code 2.1.354, checked on 5.0.0:** a clean project with the folder in `.claude/skills/` listed `ys-director` at startup. The host was not signed in, so no prompt could be answered.
 
-**Activation: UNVERIFIED.** These are the expected results, not observed ones.
+**Activation:** the summary of the later test is [above](#windows-added-after-the-release). This table holds the expected results, not observed ones.
 
 | Prompt | Expected |
 |---|---|
@@ -56,8 +62,8 @@ Each command was run as written from the skill folder, with synthetic input file
 
 ## Still open
 
-- The suite and commands on Windows with the owner's FFmpeg.
-- The activation prompts in a signed-in Claude Code, and installation and activation in Codex.
+- The commands in `SKILL.md` on Windows. Only the test suite was run there.
+- The prompt for an approved still, which activated YS Film AI. Installation and activation in Codex.
 - The [behavioral scenarios](ys-director/tests/scenarios.md) in an agent session. The five new ones were only read against the text by their author.
 
 Provider renders, After Effects rebuilds, campaign outcomes and client approval need their own evidence.

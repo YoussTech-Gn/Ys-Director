@@ -70,9 +70,11 @@ Back up anything you edited yourself first.
 - **From YS Director 4.0.0:** replace the whole `ys-director` folder. Your shot plans, take logs and delivery profiles still work.
 - **From `commercial-video-playbook` or `ai-commercial-director`:** install this one, check that it works, use `ys-director` in your prompts, then let the old one retire.
 
-## What I have not tested yet
+## What is tested, and what is not
 
-Version 5.0.1 passed its tests on Linux. It has not been tested on Windows yet, and I have not confirmed that your agent will pick the skill by itself, so call it by name. [Everything that was checked](VALIDATION.md) is written down, including the gaps.
+Version 5.0.1 passes its tests on Linux and Windows. In 7 of 8 test requests in Claude Code, each tried once, the right skill woke up by itself, or both stayed quiet when they should. The miss: asked to write a prompt for an approved picture, Film AI jumped in ahead of Director. Call the skill by name and there is no confusion. It has not been tried in Codex yet.
+
+[Everything that was checked](VALIDATION.md) is written down, including the gaps.
 
 If something breaks, or it gives your masterpiece bad notes, [open an issue](https://github.com/YoussTech-Gn/Ys-Director/issues).
 
