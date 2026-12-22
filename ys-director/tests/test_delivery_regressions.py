@@ -78,6 +78,56 @@ class DeliveryRegressions(unittest.TestCase):
         self.assertEqual([row["stream_index"] for row in result["audio_measurements"]], [1, 2])
         self.qc(media, {"audio_stream_count": 1}, 1)
 
+    def test_decode_check_passes_valid_mkv_and_fails_corrupted_copy(self):
+        media, damaged = self.files / "valid.mkv", self.files / "damaged.mkv"
+        render(media, "-f", "lavfi", "-i", "testsrc2=s=64x64:r=24:d=4",
+               "-f", "lavfi", "-i", "sine=frequency=440:sample_rate=48000:duration=4",
+               "-c:v", "libx264", "-pix_fmt", "yuv420p", "-c:a", "aac")
+        result = self.qc(media, {}, 0)
+        decode = next(check for check in result["checks"] if check["check"] == "full A/V decode")
+        self.assertEqual(decode["status"], "PASS")
+
+        # Overwrite audio payloads near the end, so the container and stream headers stay readable.
+        packets = json.loads(subprocess.run(
+            ["ffprobe", "-v", "error", "-select_streams", "a:0", "-show_entries", "packet=pos,size",
+             "-of", "json", str(media)], check=True, capture_output=True, text=True,
+        ).stdout)["packets"]
+        data = bytearray(media.read_bytes())
+        for packet in packets[-20:-10]:
+            # Matroska reports the block start. Skip its short header, stay inside the payload.
+            start, end = int(packet["pos"]) + 16, int(packet["pos"]) + int(packet["size"])
+            data[start:end] = b"\xff" * (end - start)
+        damaged.write_bytes(data)
+        result = self.qc(damaged, {}, 1)
+        failed = [check["check"] for check in result["checks"] if check["status"] == "FAIL"]
+        self.assertEqual(failed, ["full A/V decode"])
+
+    def test_report_matches_stdout_and_never_replaces_inputs(self):
+        media, profile = self.files / "clip.mp4", self.files / "profile.json"
+        render(media, "-f", "lavfi", "-i", "color=red:s=64x64:r=24:d=1",
+               "-c:v", "libx264", "-pix_fmt", "yuv420p", "-an")
+        report = self.files / "report.json"
+        for requirements, code in [({}, 0), ({"width": 999}, 1), ({"unknown_key": 1}, 2)]:
+            profile.write_text(json.dumps({"audio_stream_count": 0, **requirements}), encoding="utf-8")
+            plain = call("qc_media.py", media, "--profile", profile)
+            result = call("qc_media.py", media, "--profile", profile, "--report", report)
+            self.assertEqual((plain.returncode, result.returncode), (code, code), result.stdout + result.stderr)
+            self.assertEqual(result.stdout, plain.stdout)
+            self.assertEqual(report.read_text(encoding="utf-8"), result.stdout)
+
+        for source in (media, profile):
+            before = source.read_bytes()
+            refused = call("qc_media.py", media, "--profile", profile, "--report", source)
+            self.assertEqual(refused.returncode, 2)
+            self.assertIn("must not overwrite", refused.stderr)
+            self.assertEqual(source.read_bytes(), before)
+
+        profile.write_text('{"audio_stream_count": 0}', encoding="utf-8")
+        failed = call("qc_media.py", media, "--profile", profile, "--report", self.files / "missing" / "report.json")
+        self.assertEqual(failed.returncode, 2)
+        self.assertIn("Could not write report", failed.stderr)
+        self.assertEqual(json.loads(failed.stdout)["technical_status"], "PASS")
+
     def test_native_comparison_detects_one_step_in_ten_bit(self):
         first, second = self.files / "512.mkv", self.files / "513.mkv"
         for path, value in [(first, 512), (second, 513)]:
