@@ -33,7 +33,7 @@ Planning needs only your brief or idea. For footage reviews, give the agent acce
 
 For a project with many shots, takes or paid generation jobs, an optional [production contract](ys-director/assets/production-contract.example.json) links the files, and a local script checks that they agree. Ask your agent to “set up a production contract for this project.” Small jobs do not need one.
 
-**Upgrading from 4.0.0?** Replace the whole `ys-director` folder after backing up any custom edits. Your existing shot plans, take logs and delivery profiles still work. See [what was checked in 5.0.0](VALIDATION.md).
+**Upgrading from 4.0.0?** Replace the whole `ys-director` folder after backing up any custom edits. Your existing shot plans, take logs and delivery profiles still work. See [what was checked in 5.0.1](VALIDATION.md).
 
 **Moving from an older skill?** If your project already has `commercial-video-playbook` or `ai-commercial-director`, switch your prompts to `ys-director` after verifying the new installation. Back up any custom edits before retiring an old copy.
 
