@@ -24,7 +24,7 @@ The plans' direction stands. Five changes are needed before anyone writes code. 
 
 | File | One row is | Holds |
 | - | - | - |
-| `job-log.csv` (new) | one paid request | `job_id`, `status`, `model_version`, `settings`, `prompt_path`, `input_refs`, `seconds`, `cost`, `currency`, `expires_at`, `output_path` |
+| `job-log.csv` (new) | one paid request | `job_id`, `provider_job_id`, `status`, `model_version`, `settings`, `prompt_path`, `input_refs`, `seconds`, `setup_seconds`, `cost`, `currency`, `expires_at`, `output_path` |
 | `take-log.csv` | one shot inside one result | `shot_id`, `take_id`, `job_id`, `src_start_frame`, `src_end_frame`, `verdict`, `failure_class`, `root_cause`, `next_action` |
 
 Existing v4 columns stay. When `job_id` is set, `cost` in `take-log.csv` stays empty, and the validator fails if both files hold a cost.
@@ -86,4 +86,4 @@ So the skill's value is **making decisions fast, visible and reversible**: which
 
 - Captions only. The picture was not watched, so what a shot looked like comes from his words.
 - The skills he pinned in the chat (3:51:43) are not in the transcript.
-- No media was generated and no code was changed. Changes 1 to 5 are proposals and are untested.
+- No media was generated and no code was changed. Changes 1 to 5 are now written into `UPGRADE-PLAN.md` on this branch. They are still untested.
