@@ -1,0 +1,16 @@
+{
+  "schema_version": "1.0.0",
+  "project_id": "example-film",
+  "mode": "hybrid",
+  "fps": "24",
+  "shot_plan": "shot-plan.csv",
+  "take_log": "take-log.csv",
+  "job_log": "job-log.csv",
+  "elements": [
+    {"id": "@Lead", "kind": "character", "state": "Dry coat, bag on right shoulder", "rights": "synthetic"},
+    {"id": "@Product", "kind": "product", "state": "Sealed, label facing camera", "rights": "owned"}
+  ],
+  "deliveries": [
+    {"id": "social-vertical", "profile": "social-vertical.json"}
+  ]
+}

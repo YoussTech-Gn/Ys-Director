@@ -31,6 +31,52 @@ Build rhythm by alternating compression with holds. Let the viewer see contact, 
 
 **Protect the edit in acquisition.** Hold the output state after the action. For a press, latch or seal, acquire a complete real-speed action from the first readable approach until the hand clears the proof and the viewer can see the result. Where performance matters, preserve the best complete take with its cue and reaction. Shoot the companion angle to its timing and hand position. Use a held still, clean plate, room tone, isolated click or product macro as insurance only where it solves a specific recovery path. Capture short and long reads when a duration contract makes both useful. Check the shortest required cut on the shoot or during the generation pilot. A frame from a longer hero can identify a product while failing to show what it does in six seconds.
 
+### Write the geography before the shots
+
+Before the first shot row, write where things are: what stands on each side, what is between them, where the light comes from and which side the camera stays on. For example: "Mountain on the west side. Speakers opposite, on the east. The truck sits between them. The camera stays south of the truck." Name positions from one fixed object, then keep those words in every shot row. "Left" alone changes meaning when the camera turns.
+
+If the first cut still leaves people asking where they are, add a geography-bearing view. A shot can be added at any point in the edit.
+
+### Check the location before using it
+
+Run these checks on a location image or a scouted place before building shots on it:
+
+- **Motivated light.** You can point to the source, and the shadows agree with it.
+- **One anchor object.** One clear, fixed thing tells the viewer where they are from any angle.
+- **Three-quarter angle.** The main view shows two sides of the space, so depth and distance can be read.
+- **Back view.** You know what is behind the camera. Without it, the reverse shot invents a new room.
+
+For a generated location, make a short test from more than one angle. Objects, light and textures should stay in place. Judge consistency only.
+
+### Choose a move, a pivot or a zoom
+
+Decide what should change for the viewer, then name one of the three. Phrases like "push in" or "go closer" can mean two of them.
+
+| Choose | When the viewer should feel | Check in the take |
+|---|---|---|
+| Move: the camera travels | They are going somewhere, or discovering what was hidden | Near objects slide against far ones, and new surfaces appear |
+| Pivot: the camera stays and turns | They are standing still and looking elsewhere | The frame slides across the scene, while near and far objects keep almost the same overlap |
+| Zoom: the camera stays and the view tightens or widens | Attention closes in or opens out, and their place does not change | Near and far objects grow or shrink together |
+
+To check, pick one near object and one far object and compare the first and last frames. If the result is a different kind of movement from the one requested, it is an adherence miss in the [take audit](take-audit.md).
+
+**One main move per shot.** Give each shot one camera idea with one trigger and one landing. A small correction that keeps the subject framed is not a second move. If two moves both carry meaning, split the shot. If the shot has to be one continuous compound path, plan that path as a map or previs first.
+
+### Go beyond words only when words fail
+
+Start with words. Move down this table when position, contact or path matters and a written instruction is unlikely to hold it, or has already missed it. Record the choice in `spatial_control`.
+
+| Problem | Use | `spatial_control` |
+|---|---|---|
+| A simple action in a clear space | A written shot row | `none` |
+| Who stands where, or what touches what, keeps changing | A frame or short wide that fixes the starting positions | `contact_frame` |
+| The camera or subject follows a path that is hard to describe | A top-down map with positions, path, start and end | `map` |
+| Path, timing, scale and occlusion must work together | A rough 3D or filmed rehearsal | `previs` |
+
+Setup footage that only fixes positions is cut from the scene. Keep it out of the shot's story frames and count it in the job's `setup_seconds`.
+
+Approve the map or previs before spending on the take. Wrong direction, distance or speed is cheaper to correct there. **Previs guides a take. It does not guarantee it.** Compare the result with the previs, and also with the story and the approved look.
+
 ### Adapt the craft to the style
 
 Treat these as starting decisions. Combine styles only when the editorial idea explains the shift and the product/claim remains legible.

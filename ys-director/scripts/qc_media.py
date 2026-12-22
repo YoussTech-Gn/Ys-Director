@@ -210,9 +210,10 @@ def audit(path, profile):
     decoded_streams = sorted(videos + audios, key=lambda stream: stream["index"])
     if decoded_streams:
         maps = [part for stream in decoded_streams for part in ("-map", f"0:{stream['index']}")]
+        # Not the null muxer: some FFmpeg versions print its output timestamp warnings as errors.
         decode = run([
             "ffmpeg", "-nostdin", "-v", "error", "-xerror", *LOCAL_INPUT,
-            "-i", str(path), *maps, "-f", "null", "-",
+            "-i", str(path), *maps, "-f", "hash", "-",
         ])
         clean = decode.returncode == 0 and not decode.stderr.strip()
         check("full A/V decode", decode.stderr.strip()[:2000] or ("completed" if clean else "error"), "no errors", clean)
@@ -252,16 +253,33 @@ def audit(path, profile):
     return out, {"PASS": 0, "FAIL": 1, "UNVERIFIED": 2}[status]
 
 
+def same_file(first, second):
+    try:
+        return first.samefile(second)
+    except OSError:
+        return first.resolve() == second.resolve()
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("media", type=Path)
     parser.add_argument("--profile", type=Path, required=True)
+    parser.add_argument("--report", type=Path, help="also write the printed JSON to this path")
     args = parser.parse_args()
+    if args.report and any(same_file(args.report, source) for source in (args.media, args.profile)):
+        parser.error("--report must not overwrite the media file or the profile")
     try:
         output, code = audit(args.media, json.loads(args.profile.read_text(encoding="utf-8-sig")))
     except (OSError, RuntimeError, ValueError, KeyError, TypeError, ZeroDivisionError) as error:
         output, code = {"technical_status": "UNVERIFIED", "error": str(error)}, 2
-    print(json.dumps(output, indent=2, allow_nan=False))
+    text = json.dumps(output, indent=2, allow_nan=False)
+    print(text)
+    if args.report:
+        try:
+            args.report.write_text(text + "\n", encoding="utf-8")
+        except OSError as error:
+            print(f"Could not write report: {error}", file=sys.stderr)
+            return 2
     return code
 
 
