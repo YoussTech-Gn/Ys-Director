@@ -21,7 +21,7 @@ The suite covers the production contract, technical QC on valid and corrupted fi
 ## Package
 
 - `SKILL.md` has 59 lines and its description has 678 characters. The [Agent Skills specification](https://github.com/agentskills/agentskills/blob/main/docs/specification.mdx), read the same day, allows 1,024. The folder name matches `name`.
-- All 50 relative Markdown links in the package, `README.md` and this file resolve.
+- All 51 relative Markdown links in the package, `README.md` and this file resolve.
 - The guides name no generation vendor. Vendor names appear only in `references/research.md`, as dated sources.
 
 ## Commands in `SKILL.md`, run on 5.0.0
