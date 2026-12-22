@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Bar chart</title>
+<style>
+  body { margin: 0; }
+  #stage { position: relative; overflow: hidden; background: #f4f1ea; color: #1d2733; font-family: Inter, "Segoe UI", Arial, sans-serif; }
+  #claim { position: absolute; left: 130px; top: 110px; width: 1500px; margin: 0; font-size: 84px; line-height: 1.08; font-weight: 700; letter-spacing: -.02em; }
+  .name, .value { position: absolute; font-size: 42px; line-height: 90px; white-space: nowrap; }
+  .name { left: 130px; }
+  .value { font-weight: 700; font-variant-numeric: tabular-nums; }
+  .bar { position: absolute; left: 520px; height: 90px; background: #9aa5ad; }
+  .bar.lead { background: #c8452d; }
+  #source { position: absolute; left: 130px; bottom: 84px; margin: 0; font-size: 28px; color: #56616b; }
+</style>
+<div id="stage">
+  <h1 id="claim" data-copy="claim">The video took most of the credits</h1>
+  <p id="source" data-copy="source">Credits charged for one 10-second scene. Source: YS Film AI, docs/proof/job-log.csv</p>
+</div>
+<script src="motion.js"></script>
+<script>
+  // Change the data, the claim and the source together. Bars start at zero and share one scale.
+  const DATA = [
+    { name: "Video", value: 10, lead: true },
+    { name: "Pictures", value: 6.49 },
+  ];
+  const LONGEST = 1040; // px for the largest value
+
+  const { ease, track, stagger, place } = Motion;
+  const stage = document.getElementById("stage");
+  const largest = Math.max(...DATA.map((row) => row.value));
+  const decimals = Math.max(...DATA.map((row) => (String(row.value).split(".")[1] || "").length));
+
+  const add = (className, top, text, copy) => {
+    const node = document.createElement("div");
+    node.className = className;
+    node.style.top = `${top}px`;
+    node.textContent = text;
+    if (copy) node.dataset.copy = copy;
+    stage.append(node);
+    return node;
+  };
+  const rows = DATA.map((row, index) => {
+    const top = 420 + index * 150;
+    const bar = add(row.lead ? "bar lead" : "bar", top, "");
+    bar.dataset.value = row.value; // the renderer compares the drawn length with this
+    return { ...row, bar, label: add("name", top, row.name, row.name), figure: add("value", top, "", `${row.name} value`) };
+  });
+
+  Motion.define({
+    width: 1920, height: 1080, fps: 24, frames: 180,
+    draw(frame) {
+      place(document.getElementById("claim"), { opacity: track(frame, [0, 10], ease.linear) });
+      place(document.getElementById("source"), { opacity: track(frame, [60, 72], ease.linear) });
+      rows.forEach((row, index) => {
+        const grow = track(frame, stagger([24, 60], index, 10), ease.inOut);
+        const length = (LONGEST * row.value * grow) / largest;
+        row.bar.style.width = `${length}px`;
+        // The figure is counted from the same number that sets the length.
+        row.figure.textContent = (row.value * grow).toFixed(decimals);
+        place(row.label, { opacity: track(frame, stagger([14, 26], index, 10), ease.linear) });
+        place(row.figure, { x: 520 + length + 24, opacity: grow > 0 ? 1 : 0 });
+      });
+    },
+  });
+</script>
+</html>

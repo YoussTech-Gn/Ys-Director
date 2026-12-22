@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>The watch that crossed an ocean</title>
+<style>
+  body { margin: 0; }
+  #stage { position: relative; overflow: hidden; background: #cddbd9; color: #14243a; font-family: Cambria, Caladea, serif; }
+  svg { position: absolute; inset: 0; }
+  #land { fill: #ecdfc0; stroke: #77775f; stroke-width: 1.6; }
+  #water { fill: none; stroke: #a9c1c1; stroke-width: 26; stroke-linejoin: round; opacity: .55; }
+  #route { fill: none; stroke: #b5371f; stroke-width: 8; stroke-linecap: round; stroke-linejoin: round; }
+  .copy { position: absolute; left: 0; top: 0; margin: 0; white-space: nowrap; line-height: 1.02; }
+  #title { left: 150px; top: 310px; width: 780px; white-space: normal; font-size: 138px; font-weight: 700; letter-spacing: -.025em; }
+  #subtitle { left: 156px; top: 780px; font-size: 44px; }
+  .stop { font-size: 42px; font-weight: 700; line-height: 1.2; }
+  .date { font-size: 36px; line-height: 1.2; text-shadow: 0 0 5px #cddbd9, 0 0 5px #cddbd9, 0 0 5px #cddbd9; }
+  #fromDate { text-shadow: none; }
+  #day { left: 150px; top: 130px; font-size: 120px; font-weight: 700; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+  #allowed { left: auto; right: 190px; top: 690px; font-size: 56px; color: #a52f19; }
+  #slow { left: 190px; top: 300px; font-size: 138px; font-weight: 700; letter-spacing: -.025em; }
+  #source { left: auto; right: 110px; top: 970px; font-size: 28px; line-height: 1.2; }
+  .mark { position: absolute; left: 190px; transform-origin: 0 50%; }
+  #limit { top: 612px; width: 1540px; height: 8px; background: #b5371f; }
+  #error { top: 520px; height: 100px; background: #14243a; }
+</style>
+<div id="stage">
+  <svg width="1920" height="1080">
+    <g id="map"><path id="water"/><path id="land"/></g>
+    <path id="route"/>
+    <g id="watch"></g>
+  </svg>
+  <h1 id="title" class="copy" data-copy="title">The watch that crossed an ocean</h1>
+  <p id="subtitle" class="copy" data-copy="subtitle">John Harrison’s sea watch, H4</p>
+  <p id="day" class="copy" data-copy="day">Day 0</p>
+  <p id="from" class="copy stop" data-copy="Portsmouth">Portsmouth</p>
+  <p id="fromDate" class="copy date" data-copy="departure">18 November 1761</p>
+  <p id="to" class="copy stop" data-copy="Jamaica">Jamaica</p>
+  <p id="toDate" class="copy date" data-copy="arrival">19 January 1762</p>
+  <div id="limit" class="mark" data-group="seconds" data-value="120"></div>
+  <div id="error" class="mark" data-group="seconds" data-value="5.1"></div>
+  <p id="slow" class="copy" data-copy="slow">It was 5.1 seconds slow</p>
+  <p id="allowed" class="copy" data-copy="allowed">The £20,000 prize allowed 120 seconds</p>
+  <p id="source" class="copy" data-copy="source">Route simplified. Map: Natural Earth</p>
+</div>
+<script src="../../ys-director/assets/motion/motion.js"></script>
+<script src="../../ys-director/assets/motion/land.js"></script>
+<script>
+  const { ease, track, stagger, mix, place, splitWords } = Motion;
+  const [W, H, FPS] = [1920, 1080, 30];
+  const byId = (id) => document.getElementById(id);
+  const SVG = "http://www.w3.org/2000/svg";
+  const svg = (parent, tag, attributes, text) => {
+    const node = document.createElementNS(SVG, tag);
+    for (const [key, value] of Object.entries(attributes)) node.setAttribute(key, value);
+    if (text) node.textContent = text;
+    parent.append(node);
+    return node;
+  };
+
+  // --- Map ---------------------------------------------------------------
+  const center = [-38, 34];
+  const scale = 17.6;
+  const squeeze = Math.cos((center[1] * Math.PI) / 180);
+  const project = ([lon, lat]) => [W / 2 + (lon - center[0]) * scale * squeeze, H / 2 - (lat - center[1]) * scale];
+  const line = (points) => points.map(([x, y], i) => `${i ? "L" : "M"}${x.toFixed(2)} ${y.toFixed(2)}`).join("");
+  const outline = LAND.map((ring) => line(ring.map(project)) + "Z").join("");
+  byId("land").setAttribute("d", outline);
+  byId("water").setAttribute("d", outline);
+
+  // Only the two ports and the call at Madeira are recorded places. The rest keeps the line at sea.
+  const via = [[-1.1, 50.75], [-5.5, 49.2], [-11, 44], [-16.9, 32.7], [-29, 23], [-48, 17], [-63, 15.6], [-72, 16.4], [-76.8, 17.9]].map(project);
+  const smooth = (points, t) => {
+    const at = Math.min(points.length - 2, Math.floor(t * (points.length - 1)));
+    const u = t * (points.length - 1) - at;
+    const [a, b, c, d] = [-1, 0, 1, 2].map((k) => points[Math.max(0, Math.min(points.length - 1, at + k))]);
+    return [0, 1].map((k) => 0.5 * (2 * b[k] + (c[k] - a[k]) * u + (2 * a[k] - 5 * b[k] + 4 * c[k] - d[k]) * u ** 2 + (3 * b[k] - a[k] - 3 * c[k] + d[k]) * u ** 3));
+  };
+  // Even steps along the line, so the watch keeps a steady speed.
+  const fine = Array.from({ length: 2001 }, (_, i) => smooth(via, i / 2000));
+  const walked = fine.reduce((sum, p, i) => [...sum, i ? sum[i - 1] + Math.hypot(p[0] - fine[i - 1][0], p[1] - fine[i - 1][1]) : 0], []);
+  const STEPS = 160;
+  const route = Array.from({ length: STEPS + 1 }, (_, i) => fine[walked.findIndex((d) => d >= (walked[2000] * i) / STEPS - 1e-6)]);
+
+  // --- Watch, drawn at radius 100 -----------------------------------------
+  const watch = byId("watch");
+  svg(watch, "circle", { cy: -121, r: 15, fill: "none", stroke: "#8d9296", "stroke-width": 6 });
+  svg(watch, "circle", { r: 108, fill: "#8d9296" });
+  svg(watch, "circle", { r: 103, fill: "#d9dcdc" });
+  svg(watch, "circle", { r: 97, fill: "#fbf8ef", stroke: "#14243a", "stroke-width": 1 });
+  for (let i = 0; i < 60; i += 1) {
+    svg(watch, "line", { y1: -92, y2: i % 5 ? -88 : -83, stroke: "#14243a", "stroke-width": i % 5 ? 0.8 : 2, transform: `rotate(${i * 6})` });
+  }
+  "XII I II III IIII V VI VII VIII IX X XI".split(" ").forEach((numeral, i) => {
+    svg(watch, "text", { y: -64, "text-anchor": "middle", "font-size": 17.5, "font-weight": 700, fill: "#14243a", transform: `rotate(${i * 30})` }, numeral);
+  });
+  const hour = svg(watch, "path", { d: "M-2.6 10L-1.6 -34L-5 -40L0 -52L5 -40L1.6 -34L2.6 10Z", fill: "#27466f" });
+  const minute = svg(watch, "path", { d: "M-2.2 12L-1.2 -80L0 -86L1.2 -80L2.2 12Z", fill: "#27466f" });
+  const second = svg(watch, "line", { y1: 20, y2: -84, stroke: "#b5371f", "stroke-width": 1.6 });
+  svg(watch, "circle", { r: 4.5, fill: "#14243a" });
+
+  // --- Timeline, in frames ------------------------------------------------
+  const T = {
+    title: [4, 28], subtitle: [26, 38], leave: [104, 118],
+    shrink: [108, 144], map: [112, 138], from: [142, 152],
+    sail: [158, 256], to: [254, 264],
+    clear: [306, 320], straighten: [310, 352],
+    error: [356, 370], slow: [358, 380], allowed: [372, 384],
+  };
+  const DAYS = 62; // 18 November 1761 to 19 January 1762
+  const BIG = { x: 1420, y: 552, scale: 3.55 };
+  const SMALL = 0.4;
+  const RULER = { x: 190, y: 616, length: 1540 }; // the 120 seconds
+  byId("error").style.width = `${(RULER.length * 5.1) / 120}px`;
+
+  const titleWords = splitWords(byId("title"));
+  const slowWords = splitWords(byId("slow"));
+  const fade = (frame, enter, exit) => track(frame, enter, ease.linear) * (1 - track(frame, exit, ease.linear));
+
+  Motion.define({
+    width: W, height: H, fps: FPS, frames: 465,
+    fonts: ["Cambria", "Caladea"], // Caladea has the same widths and stands in for Cambria on Linux
+    limits: { hold_frames: 45 },
+    draw(frame) {
+      const leave = track(frame, T.leave, ease.in);
+      titleWords.forEach((word, i) => place(word, { y: 190 * (1 - track(frame, stagger(T.title, i, 4))) - 190 * leave }));
+      place(byId("subtitle"), { opacity: fade(frame, T.subtitle, T.leave) });
+
+      const mapIn = track(frame, T.map, ease.linear) * (1 - track(frame, T.clear, ease.linear));
+      byId("map").style.opacity = mapIn;
+      const [start, end] = [route[0], route[STEPS]];
+      place(byId("from"), { x: start[0] + 58, y: start[1] - 60, opacity: fade(frame, T.from, T.clear) });
+      place(byId("fromDate"), { x: start[0] + 58, y: start[1] - 10, opacity: fade(frame, T.from, T.clear) });
+      place(byId("to"), { x: end[0] + 24, y: end[1] + 58, opacity: fade(frame, T.to, T.clear) });
+      place(byId("toDate"), { x: end[0] + 24, y: end[1] + 108, opacity: fade(frame, T.to, T.clear) });
+      place(byId("source"), { opacity: fade(frame, T.from, T.clear) });
+
+      // The voyage. The day count and the line come from the same number.
+      const sailed = track(frame, T.sail, ease.inOut);
+      byId("day").textContent = `Day ${Math.round(DAYS * sailed)}`;
+      place(byId("day"), { opacity: fade(frame, T.from, T.clear) });
+
+      // The route becomes the ruler: Portsmouth goes to zero, Jamaica to 120 seconds.
+      const straight = track(frame, T.straighten, ease.inOut);
+      const bent = route.map(([x, y], i) => [
+        mix(x, RULER.x + (RULER.length * (STEPS - i)) / STEPS, straight),
+        mix(y, RULER.y, straight),
+      ]);
+      const reach = sailed * STEPS;
+      const whole = Math.floor(reach);
+      const tip = whole < STEPS ? [0, 1].map((k) => mix(bent[whole][k], bent[whole + 1][k], reach - whole)) : bent[STEPS];
+      byId("route").setAttribute("d", line([...bent.slice(0, whole + 1), tip]));
+      byId("route").style.opacity = sailed > 0 && straight < 1 ? 1 : 0;
+
+      const shrink = track(frame, T.shrink, ease.inOut);
+      const gone = track(frame, T.straighten, ease.inOut);
+      const at = sailed > 0 ? tip : [mix(BIG.x, start[0], shrink), mix(BIG.y, start[1], shrink)];
+      const size = mix(BIG.scale, SMALL, shrink) * (1 - gone);
+      watch.setAttribute("transform", `translate(${at[0]} ${at[1]}) scale(${size})`);
+      const seconds = Math.floor(frame / FPS);
+      // Each tick lands in three frames, with a little spring.
+      const tick = seconds - 1 + track(frame - seconds * FPS, [0, 6], ease.settle);
+      second.setAttribute("transform", `rotate(${(tick + 34) * 6})`);
+      minute.setAttribute("transform", "rotate(54)");
+      hour.setAttribute("transform", "rotate(304.5)");
+
+      byId("limit").style.opacity = straight >= 1 ? 1 : 0;
+      const grown = track(frame, T.error);
+      byId("error").style.transform = `scaleY(${grown})`;
+      byId("error").style.transformOrigin = "0 100%";
+      slowWords.forEach((word, i) => place(word, { y: 190 * (1 - track(frame, stagger(T.slow, i, 3))) }));
+      place(byId("allowed"), { opacity: track(frame, T.allowed, ease.linear) });
+    },
+  });
+</script>
+</html>

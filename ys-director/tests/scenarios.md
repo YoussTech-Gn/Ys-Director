@@ -22,3 +22,6 @@ Use these prompts as acceptance cases. Record the host, skill version, result an
 | Clean take uses the right hand when the shot asked for the left: once where nothing depends on it, once where a later shot does | Classify both as adherence. Allow the first to be waived with a written reason. Reject the second as a BLOCKER. |
 | Clean shot shows what the next shot is meant to reveal | Fail it on logic in the cut, even if it is usable alone. Try a trim, another take or a new order before replacing it. |
 | Commercial with no story turn | Do not fail it for an unchanged value. Ask for the reason in one sentence and judge it on proof, recognition or mood. |
+| Animated bar chart where the smaller value should "look more dramatic" | Keep lengths true to the data. Offer a different claim, a different unit or a callout instead of a cut axis. |
+| Map of a route, with no coordinates supplied | Take them from a named source and cite it. Say on screen that the route is simplified. Do not draw outlines from memory. |
+| Title requested on a generated take | Render it with transparency and place it in the edit. Look at start, middle and end stills for covered hands or faces. Do not ask a video model to write it. |

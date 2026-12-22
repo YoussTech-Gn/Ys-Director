@@ -1,8 +1,23 @@
-# Validation for 5.0.1
+# Validation for 5.1.0
 
-Checked on 2026-12-22 on Linux with FFmpeg and ffprobe 6.1.1. Version 5.0.1 changes guides only. Scripts, templates and tests are identical to 5.0.0. The test suite and package checks were run again for 5.0.1. The command and host checks were run on 5.0.0 and are marked. Results from 4.0.0 on Windows, Codex and Claude Code were not repeated and are not counted here.
+Checked on 2026-12-22 on Linux with FFmpeg and ffprobe 6.1.1 and Chromium. Version 5.1.0 adds motion graphics: one guide, `render_motion.py`, three starter pages and 11 tests. The older scripts and templates did not change.
 
-## Test suite
+## Motion graphics
+
+| Checked | Result |
+|---|---|
+| Full test suite, 60 tests, on Python 3.10.20, 3.11.18, 3.12.3 and 3.13.18, with Pillow | All pass |
+| [Example film](docs/motion-demo/README.md), 465 frames at 1080p | Every motion check passes. `qc_media.py` passes on size, exact 30 fps, duration, BT.709 tags and no audio |
+| Three frames at 3840 x 2160 | Rendered at that size |
+| Transparent title placed over a generated clip | Clean edges in the stills that were viewed |
+| Arabic title with `dir="rtl"` | Letters join and words arrive from the right, in two stills. No reader of Arabic has reviewed the type |
+| The starter pages | No check fails. They exit 2, because no fonts have been approved for them |
+
+**Not checked:** anything with motion on Windows or macOS, Edge or Google Chrome, playback on a phone, sound, and the guide in a real agent session. The film was reviewed as stills, not watched at full speed by a person. The new wording of the skill's description has not been tried for activation.
+
+The rest of this page was checked on 5.0.1 or 5.0.0, as marked.
+
+## Test suite on 5.0.1
 
 `python -m unittest discover -s tests` from the `ys-director` folder:
 
@@ -26,7 +41,7 @@ With both skills in an isolated folder, Claude Code listed them. Of 8 requests, 
 
 ## Package
 
-- `SKILL.md` has 59 lines and its description has 678 characters. The [Agent Skills specification](https://github.com/agentskills/agentskills/blob/main/docs/specification.mdx), read the same day, allows 1,024. The folder name matches `name`.
+- `SKILL.md` has 61 lines and its description has 795 characters in 5.1.0. The [Agent Skills specification](https://github.com/agentskills/agentskills/blob/main/docs/specification.mdx), read the same day, allows 1,024. The folder name matches `name`.
 - All relative Markdown links in the package, `README.md` and this file resolve.
 - The guides name no generation vendor. Vendor names appear only in `references/research.md`, as dated sources.
 

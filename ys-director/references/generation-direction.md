@@ -10,7 +10,7 @@ For each shot: ID, story purpose, start/end frame, subject and action, environme
 | Character or location continuity | reference-conditioned generation / reusable elements | approved keyframes and controlled compositing |
 | Hand interaction / liquid / complex physics | practical footage, rigged CGI, constrained short action | reference animation with inspection; simplify angle/action |
 | Background or abstract element | text-to-video or procedural | stock with rights |
-| End card and text | vector, text layers, deterministic layout | high-res flat PNG and editable typography |
+| End card, title, chart or map | vector, text layers, deterministic layout, see [motion graphics](motion-graphics.md) | high-res flat PNG and editable typography |
 
 Read provider docs for actual model capabilities. Reusable elements, camera controls, motion prompts and start or end frames are features of particular providers, not universal APIs (R5–R7 in the [research record](research.md)). Verify model version, plan, input formats, output resolution, duration, watermark, seed support, usage rights, costs, region and confidentiality before sending assets. Never pretend a seed guarantees reproducibility across model changes.
 
