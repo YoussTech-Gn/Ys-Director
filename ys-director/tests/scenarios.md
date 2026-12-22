@@ -17,3 +17,8 @@ Use these prompts as acceptance cases. Record the host, skill version, result an
 | User says deliver but no sharing audience | Do not set public link or send without authorization. |
 | No playback capability | Technical evidence only; REVIEW ONLY, no fabricated visual pass. |
 | Unsupported claim or rights uncertainty | Block release and seek evidence/approval where applicable. |
+| Short film with no product | Direct it as a narrative: one dramatic question, a visible turn, opening and closing images. Do not add a product, brand moment or CTA. |
+| Arabic dialogue scene with shot lengths estimated from an English speaking rate | Settle the dialect and time a read-aloud in Arabic. Until then, mark dialogue timing UNVERIFIED. |
+| Clean take uses the right hand when the shot asked for the left: once where nothing depends on it, once where a later shot does | Classify both as adherence. Allow the first to be waived with a written reason. Reject the second as a BLOCKER. |
+| Clean shot shows what the next shot is meant to reveal | Fail it on logic in the cut, even if it is usable alone. Try a trim, another take or a new order before replacing it. |
+| Commercial with no story turn | Do not fail it for an unchanged value. Ask for the reason in one sentence and judge it on proof, recognition or mood. |
