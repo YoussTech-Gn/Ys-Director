@@ -1,6 +1,6 @@
 # Upgrade plan: Ys-Director v4.0.0 to v5.0.0
 
-**Status:** proposal. No code has been changed. Implementation starts after owner approval.
+**Status:** finished. Released as 5.0.0 on 2026-12-22, then 5.0.1. The text below is the plan as it was written before the work, open questions included.
 **Evidence:** [AUDIT.md](AUDIT.md) and [WORKSHOP-STUDY.md](WORKSHOP-STUDY.md). **Order:** Director first, then Film-Ai v2.0.0.
 
 ## 1. Deliverable

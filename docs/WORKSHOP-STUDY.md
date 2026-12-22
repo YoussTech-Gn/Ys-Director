@@ -2,7 +2,7 @@
 
 Studied 2026-12-22. Source: `FULL-TRANSCRIPT-38f14vHSCFo.md` (5,764 caption lines, 0:34:41 to 5:51:58), read in full.
 Evidence with times: [WORKSHOP-REFERENCE-TABLE.md](WORKSHOP-REFERENCE-TABLE.md). Plan discussed: [UPGRADE-PLAN.md](UPGRADE-PLAN.md).
-Film-Ai's part is in the `Ys-Film-Ai` repo, same branch name, `docs/WORKSHOP-STUDY.md`.
+Film-Ai's part is in [its own study](https://github.com/YoussTech-Gn/Ys-Film-Ai/blob/main/docs/WORKSHOP-STUDY.md).
 
 ## Verdict
 
@@ -86,4 +86,4 @@ So the skill's value is **making decisions fast, visible and reversible**: which
 
 - Captions only. The picture was not watched, so what a shot looked like comes from his words.
 - The skills he pinned in the chat (3:51:43) are not in the transcript.
-- No media was generated and no code was changed. Changes 1 to 5 are now written into `UPGRADE-PLAN.md` on this branch. They are still untested.
+- No media was generated and no code was changed. Changes 1 to 5 were then written into `UPGRADE-PLAN.md` and built in 5.0.0.
