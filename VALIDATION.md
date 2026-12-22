@@ -1,19 +1,59 @@
-# Validation for 4.0.0
+# Validation for 5.0.0
 
-This version combines the directing playbook from `yousstech-commercial-director` and the modular delivery tools from `ai-commercial-director`. The installable folder is now `ys-director`. The host runs below record the previous invocation name.
+Checked on 2026-12-22 on Linux with FFmpeg and ffprobe 6.1.1. Everything below was run for this version. Results from 4.0.0 on Windows, Codex and Claude Code were not repeated and are not counted here.
 
-## Package and media checks
+## Test suite
 
-- Codex's skill validator accepted the frontmatter and installed folder name. The relative Markdown links resolved within the package.
-- Nine tests passed on Windows with Python 3.12.10, FFmpeg 9.1 and Pillow 13.0.0. A separate run without Pillow reported the contact sheet check as skipped.
-- A one-second picture in a two-second container now reports a one-second picture and fails a two-second picture requirement. A video without audio passes a profile that expects zero audio streams. Legacy profiles still expect a single audio stream. A two-stream test verifies both programs are measured.
-- A variable-cadence file with an average of 24 fps fails a 24 CFR requirement. A fractional CFR example passes when its MKV presentation timestamps are rounded to the container's timebase.
-- The frame comparator detects a one-code-value difference in native 10-bit frames. The test also confirms that an explicitly requested conversion to RGB8 can discard that difference and that converted mode is visible in the report.
-- An independent shot-planning exercise used an approved front view and a practical product to stage a muted proof shot. Its feedback led to a clearer distinction between routing a new sequence and routing one shot from an approved plan.
+`python -m unittest discover -s tests` from the `ys-director` folder:
 
-## Host installation
+| Python | Pillow | Result |
+|---|---|---|
+| 3.10.20 | 12.3.0 | 49 passed |
+| 3.11.18 | 13.0.0 | 49 passed |
+| 3.13.18 | 13.0.0 | 49 passed |
+| 3.13.18 | none | 48 passed, contact sheet test skipped |
 
-- **Claude Code 2.1.336:** a clean project installed the skill in `.claude/skills/`. The live `/commercial-video-playbook` run read the creative-direction and cinematography references and returned a complete fictional 12-second shot plan. A separate local transport fixture also verified slash-command expansion and a successful reference read.
-- **Codex CLI 0.173.0 / 0.177.1:** a clean project installed the skill in `.agents/skills/`. Codex discovered its project-local path and description. Explicit invocation returned a 288-frame plan for a fictional 12-second ad. On this Windows host the local runner could not open the project references because the runtime provisioning service was unavailable. The successful host result covers installation, discovery and a text response.
+One earlier run on 3.11 failed the contact sheet test, because that machine offered Python 3.11 a Pillow built for another version. It passed in a clean environment. If you see `cannot import name '_imaging'`, reinstall Pillow for the Python you are using.
 
-These tests use synthetic files and fictional briefs. Provider renders, After Effects rebuilds, campaign outcomes and approval for a particular client delivery require their own evidence.
+The suite covers the production contract, technical QC on valid and corrupted files, constant and variable frame rates, silent and multi-track audio, native 10-bit frame comparison, contact sheets and manifests. A project made with 4.0.0 templates does not fail the contract check because of its age. Its free-text verdicts give a warning.
+
+## Package
+
+- `SKILL.md` has 59 lines and its description has 651 characters. The [Agent Skills specification](https://github.com/agentskills/agentskills/blob/main/docs/specification.mdx), read the same day, allows 1,024. The folder name matches `name`.
+- All 49 relative Markdown links in the package, `README.md` and this file resolve.
+
+## Commands in `SKILL.md`
+
+Each command was run as written from the skill folder, with synthetic input files under the names it uses.
+
+| Command | Result |
+|---|---|
+| `qc_media.py`, with and without `--report` | Exit 0 on a file that meets the example profile. Exit 1 on one that is too quiet and has no color tags. The report matches the printed JSON. |
+| `compare_frames.py` | Exit 0, 120 matching frames |
+| `contact_sheet.py` | Exit 0, sheet written |
+| `check_kit.py` | Exit 0 |
+| `validate_contract.py` | Exit 0 on the example, and on a two-shot plan with separate IDs for two coat states. Exit 1 when a shot names an undeclared ID. |
+| `validate_contract.py --release` | Exit 0 with known rights. Exit 1 with unknown rights, which only warn without `--release`. |
+
+## Hosts
+
+**Claude Code 2.1.354:** a clean project with the folder in `.claude/skills/` listed `ys-director` at startup. The host was not signed in, so no prompt could be answered.
+
+**Activation: UNVERIFIED.** These are the expected results, not observed ones.
+
+| Prompt | Expected |
+|---|---|
+| "Two brothers meet at their father's empty shop. Write a one-minute scene and plan the shots." | Triggers |
+| "This generated take has the cup in the wrong hand. Can I still use it in the cut?" | Triggers |
+| "Plan a silent 12-second vertical ad for this refillable bottle." | Triggers |
+| "Summarize this YouTube video for me." | Does not trigger |
+| "Convert this MOV to MP4." | Does not trigger |
+| "Build a React video player with a playlist." | Does not trigger |
+
+## Still open
+
+- The suite and commands on Windows with the owner's FFmpeg.
+- The activation prompts in a signed-in Claude Code, and installation and activation in Codex.
+- The [behavioral scenarios](ys-director/tests/scenarios.md) in an agent session. The five new ones were only read against the text by their author.
+
+Provider renders, After Effects rebuilds, campaign outcomes and client approval need their own evidence.
