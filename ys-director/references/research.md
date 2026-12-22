@@ -20,6 +20,9 @@ Research snapshot: 2026-12-13. This directory contains original synthesized inst
 | R14 | Meta Reels guidance: https://business.facebook.com/business/learn/video/reels-ads-course | Safe-zone-aware layouts; actual UI and placement preview override generic templates. |
 | R15 | Google Drive permissions: https://support.google.com/drive/answer/7166529 | Link access can extend to anyone who receives it; use only authorized audience. |
 | R16 | [Ultimate AI Filmmaking Workshop By Higgsfield AI](https://www.youtube.com/live/38f14vHSCFo), Higgsfield AI, streamed 2026-12-16. Automatic captions read in full on 2026-12-22 from 0:34:41 to 5:51:58. The picture was not watched. | Story order, wrong-hand takes, judging a shot beside its neighbors, cutting from the first result, and sound breaking between takes. Used in [narrative scenes](narrative.md) and [take audit](take-audit.md). One vendor-run session: good defaults, not proof that they work elsewhere. |
+| R17 | [Zane Hoyer's prompt library](https://www.zanehoyer.com), 100 motion prompts, all read on 2026-12-22. None was run. | Design the final frame first, time overlapping elements in frames, inspect chosen frames, preview before 4K. Used in [motion graphics](motion-graphics.md). No license was found, so no prompt or picture was copied. One maker's practice, not a standard. |
+| R18 | [Natural Earth](https://www.naturalearthdata.com/about/), 1:110 million land, downloaded 2026-12-22 | Public domain outlines in `assets/motion/land.js`. Too coarse for a single city or small islands. |
+| R19 | [WCAG 2.3.1](https://www.w3.org/WAI/WCAG22/Understanding/three-flashes-or-below-threshold.html) | No more than three flashes in any second. Reading speed, hold and margins in the motion guide are house defaults. |
 
 Grain, tempo, social loudness, messaging preview size and color presentation depend on the brief, the receiver and the actual output. The packaged vertical profile is an example.
 

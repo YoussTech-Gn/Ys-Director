@@ -39,6 +39,7 @@ Start a new session. Type `/ys-director` in Claude Code or `$ys-director` in Cod
 - **An ad:** “Plan a silent 12-second vertical ad for this refillable bottle. Show me the shot that makes the refill clear.”
 - **A scene:** “Two sisters argue over selling the family shop. Write a one-minute scene where something visibly changes, then plan the shots.”
 - **Two takes, one headache:** “Compare these two takes with the shot plan. Which one works in the cut, and what is the one thing to change?”
+- **A chart, map or title that moves:** “Turn these three numbers into a 6-second chart. Show me the last frame before you animate it.”
 - **A rough cut:** “Watch this on mute. Give me the biggest problem, its timecode, and the smallest edit that fixes it.”
 - **Before you press send:** “Check this export against the client's specifications. What passed, and what still needs a human to look?”
 
@@ -58,11 +59,23 @@ Say your idea is: *a repairer restarts a dead pocket watch, and every other cloc
 
 The last column is my favorite. Decide what "wrong" looks like before you see the take, because at 2 a.m. every take looks fine.
 
+## It can also draw
+
+Some shots should not be filmed or generated. Ask an AI video model for a map with dates on it and you may get a lovely map of nowhere, dated 17G1. So YS Director builds titles, charts and maps from code, on your own computer, for zero credits:
+
+[![A pocket watch becomes a ship on a map, then its route becomes a ruler that shows the watch was 5.1 seconds slow](docs/media/longitude.webp)](docs/media/longitude.mp4?raw=true)
+
+*A watch turns into a ship, and its route turns into a ruler. [Download the film](docs/media/longitude.mp4?raw=true) or see [how it was made and where the facts come from](docs/motion-demo/README.md).*
+
+Before it renders, a script checks the boring things that ruin good graphics: text that leaves before you can read it, labels on top of each other, a bar longer than its number deserves, a font that quietly changed. It caught three of those in this very film. It has no opinion on whether your title covers someone's face, so do look.
+
 ## What you need
 
 **To plan:** an idea. That is the whole list.
 
 **To check video files:** Python 3.10 or newer, FFmpeg and ffprobe. Contact sheets, which put frames from your video side by side in one picture, also need Pillow. The [delivery guide](ys-director/references/delivery-profiles.md) explains how to describe what your client asked for.
+
+**To make titles, charts and maps:** Python, FFmpeg, and Chrome or Edge. Most computers already have the browser.
 
 **For a big project** with many shots, takes or paid jobs, ask your agent to “set up a production contract for this project.” There are no lawyers in it. It is [one small file](ys-director/assets/production-contract.example.json) that ties your plan and logs together, and a script checks that they agree. Small jobs do not need it.
 
@@ -79,7 +92,7 @@ Back up anything you edited yourself first.
 
 ## What is tested, and what is not
 
-Version 5.0.1 passes its tests on Linux and Windows. In 7 of 8 test requests in Claude Code, each tried once, the right skill woke up by itself, or both stayed quiet when they should. The miss: asked to write a prompt for an approved picture, Film AI jumped in ahead of Director. Call the skill by name and there is no confusion. It has not been tried in Codex yet.
+Version 5.1.0, which adds motion graphics, passes its tests on Linux. The version before it, 5.0.1, passed on Linux and Windows too, but nobody has rendered a title or a chart on Windows yet. Also on 5.0.1, in 7 of 8 test requests in Claude Code, each tried once, the right skill woke up by itself, or both stayed quiet when they should. The miss: asked to write a prompt for an approved picture, Film AI jumped in ahead of Director. Call the skill by name and there is no confusion. It has not been tried in Codex yet.
 
 [Everything that was checked](VALIDATION.md) is written down, including the gaps.
 

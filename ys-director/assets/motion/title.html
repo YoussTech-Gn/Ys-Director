@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Title over picture</title>
+<style>
+  body { margin: 0; }
+  #stage { position: relative; overflow: hidden; color: #fff; font-family: Inter, "Segoe UI", Arial, sans-serif; }
+  #title { position: absolute; left: 130px; bottom: 210px; width: 1300px; margin: 0; font-size: 128px; line-height: 1.04; font-weight: 700; letter-spacing: -.025em; }
+  #detail { position: absolute; left: 134px; bottom: 122px; margin: 0; font-size: 40px; }
+  #rule { position: absolute; left: 134px; bottom: 192px; width: 320px; height: 5px; background: #f0b429; transform-origin: 0 50%; }
+</style>
+<div id="stage">
+  <!-- No background: render to .mov to lay this over a shot. -->
+  <h1 id="title" data-copy="title">Every other clock stopped</h1>
+  <div id="rule"></div>
+  <p id="detail" data-copy="detail">A repair shop, just after noon</p>
+</div>
+<script src="motion.js"></script>
+<script>
+  const { ease, track, stagger, place, splitWords } = Motion;
+  const [title, rule, detail] = ["title", "rule", "detail"].map((id) => document.getElementById(id));
+  const words = splitWords(title);
+
+  Motion.define({
+    width: 1920, height: 1080, fps: 24, frames: 96,
+    // fonts: ["Inter"],   list the approved fonts to have them checked
+    draw(frame) {
+      words.forEach((word, index) => {
+        const arrive = track(frame, stagger([4, 26], index, 4));
+        place(word, { y: 175 * (1 - arrive) });
+      });
+      rule.style.transform = `scaleX(${track(frame, [18, 40], ease.inOut)})`;
+      place(detail, { opacity: track(frame, [30, 44], ease.linear) });
+    },
+  });
+</script>
+</html>

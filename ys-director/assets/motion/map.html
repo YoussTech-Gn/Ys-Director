@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Route on a map</title>
+<style>
+  body { margin: 0; }
+  #stage { position: relative; overflow: hidden; background: #cfdcdc; color: #17263a; font-family: Inter, "Segoe UI", Arial, sans-serif; }
+  svg { position: absolute; inset: 0; }
+  #land { fill: #efe6cf; stroke: #6d7568; stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+  #route { fill: none; stroke: #b93a26; stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; }
+  .stop { position: absolute; left: 0; top: 0; font-size: 44px; line-height: 1; font-weight: 700; white-space: nowrap; }
+  #note { position: absolute; left: 110px; bottom: 80px; margin: 0; font-size: 28px; }
+</style>
+<div id="stage">
+  <svg width="1920" height="1080"><path id="land"/><path id="route"/><g id="dots"></g></svg>
+  <p id="note" data-copy="note">Route simplified. Map: Natural Earth</p>
+</div>
+<script src="motion.js"></script>
+<script src="land.js"></script>
+<script>
+  // [longitude, latitude]. Name the places the viewer needs. The others only bend the line.
+  const ROUTE = [
+    { at: [-9.1, 38.7], name: "Lisbon", label: [30, -14] },
+    { at: [-17, 31] },
+    { at: [-24, 15.5], name: "Cape Verde", label: [-270, 14] },
+    { at: [-27, 0] },
+    { at: [-34, -17] },
+    { at: [-43.2, -22.9], name: "Rio de Janeiro", label: [30, 8] },
+  ];
+  const VIEW = { center: [-28, 9], degreesAcross: 150 };
+
+  const { ease, track, place } = Motion;
+  const [W, H] = [1920, 1080];
+  const scale = W / VIEW.degreesAcross;
+  const squeeze = Math.cos((VIEW.center[1] * Math.PI) / 180); // keeps shapes true near the center
+  const project = ([lon, lat]) => [W / 2 + (lon - VIEW.center[0]) * scale * squeeze, H / 2 - (lat - VIEW.center[1]) * scale];
+  const line = (points) => points.map(([x, y], i) => `${i ? "L" : "M"}${x.toFixed(1)} ${y.toFixed(1)}`).join("");
+
+  // A smooth curve through every point (Catmull-Rom, written as Bezier segments).
+  const curve = (points) => points.slice(1).reduce((path, end, i) => {
+    const start = points[i], before = points[i - 1] || start, after = points[i + 2] || end;
+    const a = [0, 1].map((k) => start[k] + (end[k] - before[k]) / 6);
+    const b = [0, 1].map((k) => end[k] - (after[k] - start[k]) / 6);
+    return `${path}C${[a, b, end].map((p) => p.map((n) => n.toFixed(1)).join(" ")).join(" ")}`;
+  }, line(points.slice(0, 1)));
+
+  document.getElementById("land").setAttribute("d", LAND.map((ring) => line(ring.map(project)) + "Z").join(""));
+  const points = ROUTE.map((stop) => project(stop.at));
+  const route = document.getElementById("route");
+  route.setAttribute("d", curve(points));
+  const total = route.getTotalLength();
+  // How far along the line each point sits. Every point lies on the curve, so the nearest sample is it.
+  const samples = Array.from({ length: 1001 }, (_, i) => route.getPointAtLength((total * i) / 1000));
+  const shares = points.map(([x, y]) => {
+    const distances = samples.map((p) => Math.hypot(p.x - x, p.y - y));
+    return distances.indexOf(Math.min(...distances)) / 1000;
+  });
+  route.style.strokeDasharray = total;
+
+  const stops = ROUTE.flatMap((stop, i) => {
+    if (!stop.name) return [];
+    const dot = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+    dot.setAttribute("cx", points[i][0]);
+    dot.setAttribute("cy", points[i][1]);
+    dot.setAttribute("fill", "#17263a");
+    document.getElementById("dots").append(dot);
+    const label = document.createElement("div");
+    label.className = "stop";
+    label.dataset.copy = stop.name;
+    label.textContent = stop.name;
+    document.getElementById("stage").append(label);
+    return [{ dot, label, x: points[i][0] + stop.label[0], y: points[i][1] + stop.label[1] - 20, reached: shares[i] }];
+  });
+
+  const DRAW = [20, 92];
+  Motion.define({
+    width: W, height: H, fps: 24, frames: 144,
+    draw(frame) {
+      const drawn = track(frame, DRAW, ease.inOut);
+      route.style.strokeDashoffset = total * (1 - drawn);
+      // A round cap would leave a dot on the map before the line starts.
+      route.style.opacity = drawn > 0 ? 1 : 0;
+      for (const stop of stops) {
+        // The first stop is there before the line leaves. The others wait for the line to arrive.
+        let arrived = 6;
+        if (stop.reached > 0) {
+          arrived = DRAW[0];
+          while (arrived < DRAW[1] && track(arrived, DRAW, ease.inOut) < stop.reached - 0.001) arrived += 1;
+        }
+        const land = track(frame, [arrived, arrived + 12], ease.settle);
+        stop.dot.setAttribute("r", 13 * land);
+        place(stop.label, { x: stop.x, y: stop.y, opacity: track(frame, [arrived, arrived + 8], ease.linear) });
+      }
+    },
+  });
+</script>
+</html>
