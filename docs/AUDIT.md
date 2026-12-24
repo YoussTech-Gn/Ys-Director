@@ -1,7 +1,7 @@
 # Audit: Ys-Director upgrade plan (v4.0.0 to v5.0.0)
 
 Audited 2026-12-22 against commit `db9e0e6`. Companion file: [UPGRADE-PLAN.md](UPGRADE-PLAN.md).
-The video and vendor evidence is in [the audit of YS Film AI](https://github.com/YoussTech-Gn/Ys-Film-Ai/blob/main/docs/AUDIT.md).
+The video and vendor evidence is in [the audit of YS Film AI](https://github.com/YoussTech-Gn/Ys-Film-Ai/blob/main/docs/archive/AUDIT.md).
 
 Labels: **[RUN]** executed here. **[CODE]** read in the repo. **[DOC]** official source. **[VIDEO]** workshop captions. **[INFER]** my reasoning. **[UNVERIFIED]** no evidence found.
 
